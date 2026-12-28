@@ -1,5 +1,8 @@
 # TRACK ISS
+## Project objective
 
+Track and visualize the International Space
+Station using reliable space data sources.
 
 ## Table of contents
 
@@ -11,6 +14,7 @@
 
 Track the International Space Station in real time, using two different APIs 
 while displaying the latitude and longitude of the ISS as well as your own.
+
 
 ## Technologies
 

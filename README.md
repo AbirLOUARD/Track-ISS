@@ -1,30 +1,67 @@
-# TRACK ISS
-## Project objective
+<div align="center">
 
-Track and visualize the International Space
-Station using reliable space data sources.
+# TRACK / ISS
 
-## Table of contents
+**An interactive orbital atlas of the International Space Station.**
 
-* [Introduction](#introduction)
-* [Technologies](#technologies)
-* [How To Use](#how-to-use)
+Space exploration meets retro-futuristic design.
 
-## Introduction
+[Explore the atlas ↗](https://abirlouard.github.io/Track-ISS/)
 
-Track the International Space Station in real time, using two different APIs 
-while displaying the latitude and longitude of the ISS as well as your own.
+[![Deployment](https://github.com/abirlouard/Track-ISS/actions/workflows/track-iss-pages.yml/badge.svg)](https://github.com/abirlouard/Track-ISS/actions/workflows/track-iss-pages.yml)
 
+</div>
 
-## Technologies
+![Orbital Atlas](docs/orbital-atlas.png)
 
-Project created with:
-Python 3.7
+## Orbital Atlas
 
-## How To Use
+TRACK·ISS transforms NASA orbital data into an interactive
+visual experience inspired by vintage space exploration
+archives and spacecraft instrumentation.
 
-In your Terminal
+- Interactive 3D Earth
+- International Space Station tracking
+- Altitude, velocity and geographic coordinates
+- Orbital trajectory visualization
+- Explore and Follow ISS modes
+- Timeline navigation and variable playback speed
 
-```
-git clone https://github.com/AbirLOUARD/Track-ISS.git
-```
+## Crew Registry
+
+![Crew Registry](docs/crew-registry.png)
+
+A collection of interactive astronaut identification badges,
+inspired by retro-futuristic science fiction.
+
+Each badge reveals the astronaut's mission details,
+agency, nationality and launch information when flipped.
+
+## Data & Methodology
+
+Orbital data is sourced from NASA Johnson Space Center's
+Orbit Ephemeris Message (OEM).
+
+The processing pipeline:
+
+1. Downloads the NASA orbital ephemeris.
+2. Validates timestamps, coordinates, units and coverage.
+3. Interpolates spacecraft state vectors using cubic Hermite interpolation.
+4. Converts orbital positions into geographic coordinates.
+5. Renders the trajectory and orbital metrics in the browser.
+
+The displayed positions are estimates derived from NASA trajectory
+predictions, rather than direct live telemetry.
+
+The crew registry represents a curated Expedition 75 snapshot
+and requires manual updates.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    A[NASA Orbital Data] --> B[Python Ingestion]
+    B --> C[Data Validation]
+    C --> D[Orbital Ephemeris]
+    D --> E[JavaScript Visualization]
+    E --> F[GitHub Pages]

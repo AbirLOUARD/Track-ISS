@@ -1,67 +1,42 @@
-<div align="center">
-
 # TRACK / ISS
 
-**An interactive orbital atlas of the International Space Station.**
+An interactive 3D ISS tracker powered by NASA orbital data.
 
-Space exploration meets retro-futuristic design.
-
-[Explore the atlas ↗](https://abirlouard.github.io/Track-ISS/)
-
-[![Deployment](https://github.com/abirlouard/Track-ISS/actions/workflows/track-iss-pages.yml/badge.svg)](https://github.com/abirlouard/Track-ISS/actions/workflows/track-iss-pages.yml)
-
-</div>
+[View project](https://abirlouard.github.io/Track-ISS/)
 
 ![Orbital Atlas](docs/orbital-atlas.png)
 
-## Orbital Atlas
+## About
 
-TRACK·ISS transforms NASA orbital data into an interactive
-visual experience inspired by vintage space exploration
-archives and spacecraft instrumentation.
+A personal project to explore ISS orbital data through
+an interactive globe, with altitude, speed, position
+and trajectory visualization.
 
-- Interactive 3D Earth
-- International Space Station tracking
-- Altitude, velocity and geographic coordinates
-- Orbital trajectory visualization
-- Explore and Follow ISS modes
-- Timeline navigation and variable playback speed
+Orbital data is refreshed daily through GitHub Actions.
 
-## Crew Registry
+## Crew
 
 ![Crew Registry](docs/crew-registry.png)
 
-A collection of interactive astronaut identification badges,
-inspired by retro-futuristic science fiction.
+Astronaut profiles with interactive identification cards
+based on an Expedition 75 snapshot.
 
-Each badge reveals the astronaut's mission details,
-agency, nationality and launch information when flipped.
+## Data
 
-## Data & Methodology
+- [NASA ISS ephemeris](https://nasa-public-data.s3.amazonaws.com/iss-coords/current/ISS_OEM/ISS.OEM_J2K_EPH.xml)
+- [NASA](https://www.nasa.gov/)
+- [Natural Earth](https://www.naturalearthdata.com/)
 
-Orbital data is sourced from NASA Johnson Space Center's
-Orbit Ephemeris Message (OEM).
+Positions are calculated from orbital predictions.
 
-The processing pipeline:
+## Stack
 
-1. Downloads the NASA orbital ephemeris.
-2. Validates timestamps, coordinates, units and coverage.
-3. Interpolates spacecraft state vectors using cubic Hermite interpolation.
-4. Converts orbital positions into geographic coordinates.
-5. Renders the trajectory and orbital metrics in the browser.
+Python · JavaScript · Three.js · HTML/CSS · GitHub Actions
 
-The displayed positions are estimates derived from NASA trajectory
-predictions, rather than direct live telemetry.
+## Run locally
 
-The crew registry represents a curated Expedition 75 snapshot
-and requires manual updates.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    A[NASA Orbital Data] --> B[Python Ingestion]
-    B --> C[Data Validation]
-    C --> D[Orbital Ephemeris]
-    D --> E[JavaScript Visualization]
-    E --> F[GitHub Pages]
+```bash
+python3 atlas/refresh.py
+python3 atlas/build.py
+open atlas/Track-ISS.html
+```

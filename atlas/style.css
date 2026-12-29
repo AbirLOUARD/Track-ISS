@@ -194,3 +194,43 @@ body {
     min-height: 100vh;
 }
 
+
+/* Align rear badge panel with metallic frame */
+.back .record {
+    clip-path: polygon(
+        0 0,
+        97.8% 0,
+        97.8% 2%,
+        100% 5%,
+        100% 100%,
+        0 100%
+    );
+}
+
+
+/* Seamless rear badge texture */
+.back .metal::after {
+    content: "";
+    position: absolute;
+    inset: 40.5% 8.5% 21.3% 16.5%;
+    background: var(--steel) center / 180% auto;
+    background-color: #242426;
+    background-blend-mode: luminosity;
+    filter: brightness(.9);
+
+    mask-image:
+        linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+        linear-gradient(to bottom, transparent, black 3%, black 97%, transparent);
+    mask-composite: intersect;
+
+    clip-path: polygon(
+        0 0, 95.5% 0, 95.5% 3%,
+        100% 9%, 100% 100%, 0 100%
+    );
+}
+
+.back .record {
+    background: transparent;
+    clip-path: none;
+}
+

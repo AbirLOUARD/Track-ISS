@@ -13,9 +13,6 @@ def build():
     html=read('index.html').replace('<link rel="stylesheet" href="style.css">','<style>'+css+'</style>')
     def script(m):
         source=read(m[1])
-        if m[1]=='app.js':
-            images=[url(f'assets/{i}.webp') for i in range(7)]
-            source='const photos='+str(images)+';\n'+source.replace('assets/${i}.webp','${photos[i]}')
         return '<script>'+source.replace('</script','<\\/script')+'</script>'
     html=re.sub(r'<script src="([^"]+)"></script>',script,html)
     return html+'\n<!--\n'+read('assets/three-LICENSE.txt')+'\n'+read('assets/OFL.txt')+'\n-->'

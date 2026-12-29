@@ -56,6 +56,12 @@ jobs:
           print("Orbital data validated successfully")
           PY
 
+      - name: Install crew data dependencies
+        run: python -m pip install -r atlas/requirements.txt
+
+      - name: Refresh NASA crew registry
+        run: python atlas/refresh_crew.py
+
       - name: Build website
         run: |
           python3 atlas/build.py

@@ -19,12 +19,12 @@ Orbital data is refreshed daily through GitHub Actions.
 ![Crew Registry](docs/crew-registry.png)
 
 Astronaut profiles with interactive identification cards
-based on an Expedition 75 snapshot.
+updated daily from NASA's active expedition page.
 
 ## Data
 
 - [NASA ISS ephemeris](https://nasa-public-data.s3.amazonaws.com/iss-coords/current/ISS_OEM/ISS.OEM_J2K_EPH.xml)
-- [NASA](https://www.nasa.gov/)
+- [NASA crew and expedition roster](https://www.nasa.gov/international-space-station/)
 - [Natural Earth](https://www.naturalearthdata.com/)
 
 Positions are calculated from orbital predictions.
@@ -36,7 +36,9 @@ Python · JavaScript · Three.js · HTML/CSS · GitHub Actions
 ## Run locally
 
 ```bash
+python3 -m pip install -r atlas/requirements.txt
 python3 atlas/refresh.py
+python3 atlas/refresh_crew.py
 python3 atlas/build.py
 open atlas/Track-ISS.html
 ```

@@ -185,34 +185,35 @@ stage.onkeydown=e=>{
  lon=wrap(lon+(e.key==='ArrowRight'?6:e.key==='ArrowLeft'?-6:0));lat=clamp(lat+(e.key==='ArrowUp'?6:e.key==='ArrowDown'?-6:0),-89,89)}
 };
 controls();resize();center();requestAnimationFrame(tick);
-const crew=[
- ['Pyotr Dubrov','Roscosmos','Russia',1.8,52],
- ['Anil Menon','NASA','USA',1.55,0,'nasa-astronaut-anil-menon'],
- ['Anna Kikina','Roscosmos','Russia',1.85,52],
- ['Jessica Watkins','NASA','USA',1,0,'jessica-watkins'],
- ['Luke Delaney','NASA','USA',1,0,'nasa-astronaut-luke-delaney'],
- ['Joshua Kutryk','CSA','Canada',1,-22],
- ['Sergey Teteryatnikov','Roscosmos','Russia',1,52]
-];
+const crew=CREW_DATA.crew;
+const esc=value=>String(value??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const launchDate=value=>value?new Intl.DateTimeFormat('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).format(new Date(value+'T00:00:00Z')):'—';
+const daysSince=value=>value?Math.max(0,Math.floor((Date.now()-Date.parse(value+'T00:00:00Z'))/86400000)):'—';
+$('crew-hint').textContent='Expedition '+CREW_DATA.expedition+'　 /　 NASA roster refreshed '+utc(Date.parse(CREW_DATA.updated))+'　 ·　 Select a badge to turn it over';
+$('crew-source').href=CREW_DATA.source;
 let page=0;
 function registry(){
- const n=innerWidth<=720?2:innerWidth<=950?3:4;
- page=clamp(page,0,7-n);
- $('count').textContent=(page+1)+' – '+(page+n)+'  /  7';
- $('cards').innerHTML=crew.slice(page,page+n).map(([name,agency,country,scale,hue,bio],j)=>{
-  const i=page+j,role=i===0?'Commander':'Flight Engineer',mission=i<3?'Soyuz MS-29':'Crew-13',launch=i<3?'14 Jul 2026':'01 Oct 2026';
-  const link=bio?'https://www.nasa.gov/humans-in-space/astronauts/'+bio+'/':'https://www.nasa.gov/mission/expedition-75/';
-  const title='<b style="font-size:'+Math.min(6.5,85/name.length)+'cqw">'+name+'</b>';
-  return `<article class="slot" style="--hue:${hue}deg;--scale:${scale};--shift:${[11,2,14,27,27,27,27][i]}%"><button class="card" aria-label="Turn badge · ${name}, ${role}" aria-pressed="false">
-  <span class="face"><span class="metal"></span><span class="portrait"><img alt="" src="assets/${i}.webp"></span><span class="label">${title}<small>${role}</small></span><span class="serial">ISS / 0${i+1}　·　TRACK·ISS</span></span>
-  <span class="face back"><span class="metal"></span><span class="record">${title}${[['Agency',agency],['Country',country],['Launch',launch],['Flight',mission],['Days since launch',i<3?'167':'88']].map(([k,v])=>'<span>'+k+'<strong>'+v+'</strong></span>').join('')}</span><span class="serial">EXP. 75　·　TRACK·ISS</span></span></button>
-  <a class="bio" href="${link}" target="_blank" rel="noopener">${bio?'Biography':'Expedition'}</a></article>`
+ const n=Math.min(crew.length,innerWidth<=720?2:innerWidth<=950?3:4);
+ page=clamp(page,0,crew.length-n);
+ $('count').textContent=(page+1)+' – '+(page+n)+'  /  '+crew.length;
+ $('prev').disabled=$('next').disabled=crew.length<=n;
+ $('cards').innerHTML=crew.slice(page,page+n).map((c,j)=>{
+  const i=page+j,{name,agency,country,scale,hue,shift,role,flight,launch,bio,portrait}=c;
+  const link=bio||CREW_DATA.source;
+  const title='<b style="font-size:'+Math.min(6.5,85/name.length)+'cqw">'+esc(name)+'</b>';
+  const photo=portrait?'<span class="portrait"><img alt="" src="'+esc(portrait)+'"></span>':
+    '<span class="portrait" style="background:#211f1c"><span style="position:absolute;left:15%;top:34%;width:55%;color:#ebd3b4;font:700 3.4cqw Orbitron;text-align:center">PORTRAIT UNAVAILABLE</span></span>';
+  return `<article class="slot" style="--hue:${hue}deg;--scale:${scale};--shift:${shift}%"><button class="card" aria-label="Turn badge · ${esc(name)}, ${esc(role)}" aria-pressed="false">
+  <span class="face"><span class="metal"></span>${photo}<span class="label">${title}<small>${esc(role)}</small></span><span class="serial">ISS / ${String(i+1).padStart(2,'0')}　·　TRACK·ISS</span></span>
+  <span class="face back"><span class="metal"></span><span class="record">${title}${[['Agency',agency],['Country',country],['Launch',launchDate(launch)],['Flight',flight]].map(([k,v])=>'<span>'+k+'<strong>'+esc(v)+'</strong></span>').join('')}<span>Days since launch<strong data-launch="${esc(launch||'')}">${daysSince(launch)}</strong></span></span><span class="serial">EXP. ${CREW_DATA.expedition}　·　TRACK·ISS</span></span></button>
+  <a class="bio" href="${esc(link)}" target="_blank" rel="noopener">${bio?'Biography':'Expedition'}</a></article>`
  }).join('');
  document.querySelectorAll('.card').forEach(el=>el.onclick=()=>{const back=el.classList.toggle('flip');el.setAttribute('aria-pressed',back);el.setAttribute('aria-label',back?el.querySelector('.record').innerText:el.querySelector('.label').innerText)});
 }
-$('prev').onclick=()=>{page=page? page-1:7;registry()};
-$('next').onclick=()=>{page=page+$('cards').childElementCount>=7?0:page+1;registry()};
+$('prev').onclick=()=>{page=page?page-1:crew.length;registry()};
+$('next').onclick=()=>{page=page+$('cards').childElementCount>=crew.length?0:page+1;registry()};
 addEventListener('resize',registry);registry();
+setInterval(()=>document.querySelectorAll('[data-launch]').forEach(el=>{el.textContent=daysSince(el.dataset.launch)}),60000);
 $('cards').addEventListener('dblclick',event=>{
  const card=event.target.closest('.card');
  if(card)card.parentElement.querySelector('.bio').click()

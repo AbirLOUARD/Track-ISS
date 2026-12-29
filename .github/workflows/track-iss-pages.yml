@@ -1,0 +1,86 @@
+name: Track ISS Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'atlas/**'
+      - '.github/workflows/track-iss-pages.yml'
+
+  workflow_dispatch:
+
+  schedule:
+    - cron: '23 6 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: track-iss-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Refresh NASA orbital data
+        run: |
+          for attempt in 1 2 3; do
+            if python3 atlas/refresh.py; then break; fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 15
+          done
+
+      - name: Validate orbital coverage
+        run: |
+          python3 - <<'PY'
+          import json, time
+          from pathlib import Path
+
+          raw = Path("atlas/orbit.js").read_text().strip()
+          rows = json.loads(raw.removeprefix("const OEM=").removesuffix(";"))["rows"]
+
+          if not rows[0][0] <= time.time()*1000 <= rows[-1][0]:
+              raise SystemExit("NASA data does not cover the current time")
+
+          print("Orbital data validated successfully")
+          PY
+
+      - name: Build website
+        run: |
+          python3 atlas/build.py
+          mkdir -p _site
+          cp atlas/Track-ISS.html _site/index.html
+          test -s _site/index.html
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+
+    permissions:
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

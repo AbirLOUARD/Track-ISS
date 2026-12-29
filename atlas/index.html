@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Track·ISS — Orbital Atlas</title><link rel="stylesheet" href="style.css"></head>
+<body><header id="top"><a class="brand" href="#top" aria-label="Track ISS">
+<svg viewBox="0 0 72 42" aria-hidden="true">
+<g transform="translate(36 21) rotate(-17)">
+<path fill="currentColor" d="M-32-1H32V1H-32zM-4-6H4V6H-4zM-1-11H1V11H-1z"/>
+<path fill="var(--red)" d="M-29-14h7v11h-7zM-19-14h7v11h-7zM12-14h7v11h-7zM22-14h7v11h-7zM-29 3h7v11h-7zM-19 3h7v11h-7zM12 3h7v11h-7zM22 3h7v11h-7z"/>
+</g></svg><span>TRACK<span class="slash">/</span>ISS</span></a>
+<nav><button id="globe" aria-pressed="true">Globe</button><a href="#crew">Crew</a></nav></header>
+<main id="atlas"><section class="hero"><div class="info"><div class="iss" aria-hidden="true"></div>
+<div class="eyebrow">Orbital Atlas　 /　 01</div><h1>International<br>Space Station</h1>
+<dl><div><dt>Altitude</dt><dd id="alt"></dd></div><div><dt>Speed</dt><dd id="speed"></dd></div><div><dt>Position</dt><dd id="coords"></dd></div></dl>
+<div class="modes"><button id="explore" aria-pressed="true">Explore</button><button id="follow" aria-pressed="false">Follow ISS</button></div></div>
+<div id="stage" tabindex="0" aria-label="Earth. Drag or use arrow keys to rotate. Use plus and minus to zoom."><canvas id="world"></canvas><canvas id="overlay"></canvas><output id="tip" hidden></output><div id="tools"><button id="spin" title="Toggle idle rotation" aria-label="Idle rotation" aria-pressed="true">↻</button><button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="home" title="Center on ISS" aria-label="Center on ISS">◎</button></div></div></section>
+<section class="timeline"><button id="play" title="Play or pause" aria-label="Pause">Ⅱ</button><button id="rate" title="Playback speed">1×</button><span id="start"></span><input aria-label="Orbit time" type="range" min="0" max="5400" step="1" id="slider"><span id="end"></span><button id="now">Now</button></section>
+<div class="legend"><button id="source"></button><time id="stamp"></time><div><i></i>Past <i></i>Forecast</div></div>
+<section id="crew"><div class="eyebrow">Orbital Atlas　 /　 02</div><div class="row"><h2>Crew Registry</h2><div id="paging"><span id="count"></span><button id="prev" aria-label="Previous crew">←</button><button id="next" aria-label="Next crew">→</button></div></div>
+<div class="hint">Expedition 75　 /　 28 Dec 2026, 18:00 UTC　 ·　 Select a badge to turn it over</div>
+<div id="cards"></div></section></main>
+<footer><a href="https://www.nasa.gov/mission/expedition-75/" target="_blank" rel="noopener">Crew &amp; portraits · NASA</a><button id="notes">Sources &amp; method</button><a href="https://github.com/AbirLOUARD/Track-ISS">GitHub</a></footer>
+<dialog id="details"><form method="dialog"><button aria-label="Close">×</button></form><div class="eyebrow">Track·ISS / Field notes</div><h2>Orbital data</h2><p id="valid"></p><p>Positions are interpolated predictions from the <a href="https://www.nasa.gov/spot-the-station/">NASA JSC trajectory file</a>. These are not live measurements. The arc shows the ground track up to 45 minutes either side of the selected time.</p><p>Altitude is relative to WGS84. Speed is inertial. The station icon is enlarged. Earth rotates for exploration only. Select Follow ISS to keep the station centered.</p><p>Expedition 75 is a fixed crew snapshot. Portraits via NASA. Map by Natural Earth. Independent project by Abir Louard.</p></dialog>
+<script src="assets/three.js"></script><script src="assets/astro.js"></script><script src="assets/globe.js"></script><script src="orbit.js"></script><script src="app.js"></script></body></html>
